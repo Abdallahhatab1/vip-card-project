@@ -42,18 +42,21 @@ function generateRandomCode(length) {
     };
 
     return code.join("");
-}; const code = generateRandomCode(CODE_LENGTH);
+}; let code = generateRandomCode(CODE_LENGTH);
 
 
 
 function openCode() {
+    code = generateRandomCode(CODE_LENGTH);
+    codeElement.textContent = code;
+    
     codeInner.classList.add("show");
     startIntervalCode();
-}
+};
 
 function closeCode() {
     codeInner.classList.remove("show");
-}
+};
 
 
 let closeInterval;
@@ -70,7 +73,7 @@ function startIntervalCode() {
         timerElement.textContent = timerStates.toClose;
         timerStates.toClose--;
     }, 1000);
-}
+};
 
 function resetIntervalCode() {
     timerStates.toClose = timerStates.default;
@@ -79,10 +82,6 @@ function resetIntervalCode() {
 };
 
 
-
-document.addEventListener("DOMContentLoaded", (e) => {
-    codeElement.textContent = code;
-});
 
 // ========== CLICK EVENTS ========== //
 getCodeButton.addEventListener("click", (e) => {
