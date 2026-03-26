@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>vip card</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    
+    <body>
+        <section class="card">
+            <div class="container">
+
+                <div class="code-inner">
+                    <div class="close">
+                        <svg style="transform: scale(1.5)" fill="#000000" width="40px" height="40px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.8,16l5.5-5.5c0.8-0.8,0.8-2,0-2.8l0,0C24,7.3,23.5,7,23,7c-0.5,0-1,0.2-1.4,0.6L16,13.2l-5.5-5.5  c-0.8-0.8-2.1-0.8-2.8,0C7.3,8,7,8.5,7,9.1s0.2,1,0.6,1.4l5.5,5.5l-5.5,5.5C7.3,21.9,7,22.4,7,23c0,0.5,0.2,1,0.6,1.4  C8,24.8,8.5,25,9,25c0.5,0,1-0.2,1.4-0.6l5.5-5.5l5.5,5.5c0.8,0.8,2.1,0.8,2.8,0c0.8-0.8,0.8-2.1,0-2.8L18.8,16z"/>
+                        </svg>
+                    </div>
+
+                    <div class="timer">auto close after... <span class="timer_number">10</span></div>
+
+                    <div class="content">
+                        <div class="vip-code">
+                            <div class="title">your <span class="primary">VIP</span> code is</div>
+                            <div class="copy-and-code">
+                                <div class="copy">
+                                    <svg style="display: none;" id="done" width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.7071 6.29289C20.0976 6.68342 20.0976 7.31658 19.7071 7.70711L10.4142 17C9.63316 17.7811 8.36683 17.781 7.58579 17L3.29289 12.7071C2.90237 12.3166 2.90237 11.6834 3.29289 11.2929C3.68342 10.9024 4.31658 10.9024 4.70711 11.2929L9 15.5858L18.2929 6.29289C18.6834 5.90237 19.3166 5.90237 19.7071 6.29289Z" fill="#0F1729"/>
+                                    </svg>
+
+                                    <svg id="clipboard" width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M21 8C21 6.34315 19.6569 5 18 5H10C8.34315 5 7 6.34315 7 8V20C7 21.6569 8.34315 23 10 23H18C19.6569 23 21 21.6569 21 20V8ZM19 8C19 7.44772 18.5523 7 18 7H10C9.44772 7 9 7.44772 9 8V20C9 20.5523 9.44772 21 10 21H18C18.5523 21 19 20.5523 19 20V8Z" fill="#0F0F0F"/>
+                                        <path d="M6 3H16C16.5523 3 17 2.55228 17 2C17 1.44772 16.5523 1 16 1H6C4.34315 1 3 2.34315 3 4V18C3 18.5523 3.44772 19 4 19C4.55228 19 5 18.5523 5 18V4C5 3.44772 5.44772 3 6 3Z" fill="#0F0F0F"/>
+                                    </svg>
+                                </div>
+
+                                <div class="code">p3J@$JUOhIW141414124124141414124OCI1iw9d1</div> <!-- ex -->
+                            </div>
+                            <div class="warning">Never share this code with anyone.</div>
+                        </div>                    
+                    </div>
+
+                
+                </div>
+
+
+                <div class="inner">
+                    <div class="content">
+                        <!-- fake data (photo, name, bio) -->
+                        <div class="photo-and-name">
+                            <div class="photo">
+
+                                <svg class="vip-logo" width="40px" height="40px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <path stroke="#535358" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M27 7H5a2 2 0 00-2 2v14a2 2 0 002 2h22a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+                                    <path stroke="#535358" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 13l3 6.5 3-6.5M16.5 13v6.5M20.5 17.275h1.48c.651 0 1.277-.275 1.721-.75a2.338 2.338 0 00.215-2.932 1.394 1.394 0 00-1.14-.593H20.5v4.275zm0 0V19.5"/>
+                                </svg>
+                                
+                                
+                                <svg class="default-photo" style="transform: scale(1.2);" width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path opacity="0.4" d="M12 22.01C17.5228 22.01 22 17.5329 22 12.01C22 6.48716 17.5228 2.01001 12 2.01001C6.47715 2.01001 2 6.48716 2 12.01C2 17.5329 6.47715 22.01 12 22.01Z" fill="none"/>
+                                    <path d="M12 6.93994C9.93 6.93994 8.25 8.61994 8.25 10.6899C8.25 12.7199 9.84 14.3699 11.95 14.4299C11.98 14.4299 12.02 14.4299 12.04 14.4299C12.06 14.4299 12.09 14.4299 12.11 14.4299C12.12 14.4299 12.13 14.4299 12.13 14.4299C14.15 14.3599 15.74 12.7199 15.75 10.6899C15.75 8.61994 14.07 6.93994 12 6.93994Z" fill="#292D32"/>
+                                    <path d="M18.7807 19.36C17.0007 21 14.6207 22.01 12.0007 22.01C9.3807 22.01 7.0007 21 5.2207 19.36C5.4607 18.45 6.1107 17.62 7.0607 16.98C9.7907 15.16 14.2307 15.16 16.9407 16.98C17.9007 17.62 18.5407 18.45 18.7807 19.36Z" fill="#292D32"/>
+                                </svg>
+
+
+                            </div>
+
+                            <div class="name">
+                                <div class="main-name">Zahed Samaan</div>
+                                <div class="bio">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cumque ad delectus maxime explicabo?</div>
+                            </div>
+                        </div>
+
+                        <div class="relationship">
+                            <div id="follower" class="rel">
+                                <div class="number">12.4K</div>
+                                <div class="title">followers</div>
+                            </div>
+                            <div id="following" class="rel">
+                                <div class="number">344</div>
+                                <div class="title">following</div>
+                            </div>
+                            <div id="friends" class="rel">
+                                <div class="number">162</div>
+                                <div class="title">friends</div>
+                            </div>
+                        </div>
+
+                        <!-- fake data (name, age, ...) -->
+                        <div class="moreinfo">
+                        
+                            <div class="label-and-value">
+                                <div class="label">First Name:</div>
+                                <div class="">Zahed</div>
+                            </div>
+
+                            <div class="label-and-value">
+                                <div class="label">Last Name:</div>
+                                <div class="">Sanaan</div>
+                            </div>
+
+                            <div class="label-and-value">
+                                <div class="label">Birthdate:</div>
+                                <div class="">12-5-2003</div>
+                            </div>
+
+                            <div class="label-and-value">
+                                <div class="label">Username:</div>
+                                <div class="">zahedsamaan23</div>
+                            </div>
+
+                            <div class="label-and-value">
+                                <div class="label">Location:</div>
+                                <div class="">Canada</div>
+                            </div>
+
+                        </div>
+
+                        <div class="get-code">
+                            <button id="getCodeButton" class="button">get code</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            
+
+        <script src="script.js"></script>
+    </body>
+</html>

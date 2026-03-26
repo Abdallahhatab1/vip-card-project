@@ -1,0 +1,466 @@
+
+
+
+/* ========== VARIABLES ========== */
+:root {
+    --core-primary1: #d08e16;
+    --core-primary2: #e1dfdf;
+    --core-muted: #6a6a6a;
+    --core-bg: #0b0901;  
+    --core-panel: #0e0d0b; 
+    --core-buttons: #333; 
+    --core-buttons-hover: #9e6f16; 
+
+    --core-border: #181814;
+    --border-width: 1px;
+    --border-radius: 3px;
+
+
+
+    --core-primary-mix: color-mix(in srgb, var(--core-primary1) 70%, var(--core-primary2));
+    --card-shadow: color-mix(in srgb, var(--core-primary-mix) 50%, #000);
+
+    --photo-url: url("face.jpg");
+}
+/* ========== end MAIN TAGS ========== */
+
+/* selection */
+::selection {
+    color: var(--core-bg);
+    background: var(--core-primary1)
+    
+}
+
+/* ========== MAIN TAGS ========== */
+
+body,html {
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+}
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--core-primary-mix) var(--core-bg);
+    overflow: auto;
+}
+body {
+    color: #eee;
+    background: var(--core-bg);
+    font-family: sans-serif;
+
+
+}
+/* ========== end MAIN TAGS ========== */
+
+
+/* ========== CARD ========== */
+
+/* card */
+.card {
+    position: absolute;
+ 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 420px;
+    max-width: 70%;
+    height: 530px;
+
+    padding: 2px;
+    
+    overflow: hidden;
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 0 0px 0px #0000;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.card:hover {
+    box-shadow: 0 0 20px 0px var(--card-shadow);
+    transform: translate(-50%, -50%)
+        scale(1.02); /*هذا فقط بالهوفر*/
+
+}
+
+/* main container */
+.container {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+.container:before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 50%;
+    right: 50%;
+   
+    z-index: -1;
+    width: 200px;
+
+    background: linear-gradient(180deg, var(--core-primary1) 50%, var(--core-primary2) 50%);
+
+    animation: 7s hoverRotate 0s linear infinite forwards;
+    
+    box-shadow: 
+        0 0 30px var(--core-primary1),
+        0 0 45px var(--core-primary1),
+        0 0 60px var(--core-primary2);
+
+    filter: blur(20px); 
+}
+@keyframes hoverRotate {
+    0% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    100% {
+
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+
+/* ========== CODE INNER ========== */
+
+.code-inner {
+    position: absolute;
+    z-index: 2;
+
+    background: var(--core-panel);
+    box-shadow: inset 0 0 0 var(--border-width) var(--core-border);
+
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.3s;
+   
+}
+.code-inner.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+/* close */
+.code-inner .close {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 15px;
+    height: 15px;
+}
+.code-inner .close svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--core-muted);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.code-inner .close svg:hover {
+    fill: var(--core-primary2);
+    width: 100%;
+    height: 100%;
+}
+
+/* timer */
+.code-inner .timer {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1rem;
+}
+.code-inner .timer .timer_number {
+    color: var(--core-primary1);
+    font-size: 25px;
+}
+
+
+/* content */
+.code-inner .content {
+    margin: 50px 20px;
+
+    /* full height = (margin top and bottom) */
+    height: calc(100% - 100px);
+    align-content: center;
+}
+
+/* title */
+.code-inner .content .vip-code {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    color: var(--core-primary2);
+    height: fit-content;
+
+    text-align: center;
+}
+
+.code-inner .vip-code .title {
+    font-size: 30px;
+}
+.code-inner .vip-code .title .primary {
+    color: var(--core-primary1);
+    font-weight: 600;
+}
+
+.code-inner .copy-and-code {
+    position: relative;
+    color: var(--core-primary1);
+    background: #0005;
+
+    width: fit-content;
+    height: fit-content;
+
+    /* calc(full width - (padding x 2)) */
+    max-width: calc(100% - 60px);
+
+
+    font-weight: 600;
+    border-radius: 5px;
+
+    margin: 0 auto;
+    padding: 20px 30px;
+}
+
+
+/* copy & done */
+.code-inner .copy-and-code .copy {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 15px;
+    height: 15px;
+}
+.code-inner .copy-and-code .copy svg {
+    width: 100%;
+    height: 100%;
+}
+.code-inner .copy-and-code .copy svg:not(#done) {
+    cursor: pointer;
+}
+
+.code-inner .copy-and-code .copy svg path {
+    stroke:var(--core-muted);
+    fill: var(--core-muted);
+    transition: 0.2s;
+}
+.code-inner .copy-and-code .copy svg:hover path {
+    stroke: #ccc;
+    fill: #ccc;  
+}
+
+
+/* code container */
+.code-inner .copy-and-code .code {
+    font-size: 1rem;
+
+    padding: 5px 2.5px 0px 15px;
+    text-align: start;
+
+    max-width: 100%;
+    word-break: break-all;
+}
+/* ========== end CODE INNER ========== */
+
+
+/* ========== MAIN INNER ========== */
+.inner {
+    position: absolute;
+    z-index: 1;
+
+    background: var(--core-panel);
+    box-shadow: inset 0 0 0 var(--border-width) var(--core-border);
+
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.inner .content {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+}
+
+.inner .photo-and-name {
+    display: flex;
+    gap: 25px;
+}
+
+.inner .photo-and-name .photo {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+
+    background-image: var(--photo-url);
+    background-size: cover;
+    background-position: center;
+
+    border: solid 2px var(--core-primary1);
+    border-radius: 50%;
+}
+
+.inner .photo-and-name .photo .vip-logo {
+    position: absolute;
+    fill: var(--core-border);
+    top: 100%;
+    transform: translate(30%, -70%);
+    right: 0;
+}
+.inner .photo-and-name .photo .vip-logo path {
+    position: absolute;
+    inset: 0;
+
+    stroke: var(--core-primary1);
+}
+
+/* هذه عندما لا يكون هناك صورة تصبح (display: block) */
+.inner .photo-and-name .photo .default-photo {
+    display: none;
+    user-select: none;
+    
+    width: 100px;
+    height: 100px; 
+
+}
+
+.inner .photo-and-name .name {
+    text-align: start;
+    width: calc(100% - 100px)
+}
+
+.inner .photo-and-name .name .main-name {
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+.inner .photo-and-name .name .bio {
+    display: -webkit-box;
+
+    color: var(--core-primary-mix);
+
+    -webkit-line-clamp: 3; /*ممكن وضع عدد الاسطر اللي اريده للبايو*/ 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    font-size: 0.8rem;
+    margin-top: 5px;
+    line-height: 1.3;
+}
+
+
+/* relationship */
+.inner .relationship {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+
+    /* 5 + box shadow (2) = 7 */
+    padding: 7px 40px 7px 20px;
+    font-size: 16px;
+
+    box-shadow: inset 0 0 0 2px var(--core-border);
+    border-radius: 5px;
+}
+
+.inner .relationship .rel{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    max-width: 130px;
+
+}
+
+.inner .relationship .rel > *{
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.inner .relationship .rel .number {
+    font-size: 1rem;
+}
+.inner .relationship .rel .title {
+    color: var(--core-muted);
+    font-size: 15px;
+}
+
+
+/* more info */
+.inner .moreinfo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 10px;
+}
+.inner .moreinfo .label-and-value {
+    display: flex;
+    background: #1a1a1a30;
+    border-radius: var(--border-radius);
+    justify-content: space-between;
+    padding: 5px 10% 10px 5px;
+
+}
+.inner .moreinfo .label-and-value .label {
+    color: var(--core-primary1);
+}
+.inner .moreinfo .label-and-value {
+    color: var(--core-primary2);
+
+}
+
+
+/* get code button */
+.inner .get-code {
+    height: 100%;
+    align-content: center;
+}
+.inner .get-code .button {
+    background: var(--core-buttons);
+    color: #bbb;
+    width: 100%;
+    height: 35px;
+    align-content: center;
+    border: none;
+    border-radius: var(--border-radius);
+
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.inner .get-code .button:hover {
+    background: var(--core-buttons-hover);
+    color: #fff;
+
+    transform: scale(1.01);
+}
+.inner .get-code .button:active {
+    transform: scale(0.99);
+}
+/* ========== end MAIN INNER ========== */
+
+
+/* ========== end CARD ========== */
+
+
